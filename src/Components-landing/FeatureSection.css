@@ -1,0 +1,140 @@
+.features-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Reduced top padding, kept enough bottom padding for the footer gap */
+  padding: 20px 0  0; 
+  box-sizing: border-box;
+}
+
+.features-title {
+  font-family: 'Inter', sans-serif; /* Matches Figma font */
+  font-size: 20px; 
+  font-weight: 700; 
+  line-height: 36px;
+  color: #0F172A; /* Exact hex code from Figma */
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.features-grid {
+  width: 100%;
+  max-width: 1050px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px; /* Tighter gap so cards don't stretch too wide/tall */
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.feature-card {
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 12px;
+  padding: 24px 20px; /* Reduced padding inside cards */
+  display: flex;
+  flex-direction: column;
+  transition: all .25s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,.03);
+  height: 100%;
+  min-height: 200px; /* Reduced height to ensure single-screen fit */
+  box-sizing: border-box;
+}
+
+.feature-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 14px 35px rgba(37,99,235,.12);
+  transform: translateY(-4px);
+}
+
+.icon-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px; 
+}
+
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.feature-icon img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  opacity: 1;
+}
+
+.feature-card h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px; 
+  font-weight: 600; 
+  line-height: 28px;
+  color: #0F172A; 
+  text-align: center;
+  margin: 0 0 8px 0; /* Adjust this bottom margin if you need more/less space below it */
+}
+
+.feature-card p {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px; /* Keeps the sleek, small UI text look */
+  font-weight: 400;
+  color: #64748b; 
+  line-height: 1.5;
+  text-align: left;
+  margin: 0;
+}
+
+/* .icon-purple { background: #f3e8ff; }
+.icon-cyan   { background: #ccfbf1; }
+.icon-blue   { background: #dbeafe; }
+.icon-orange { background: #ffedd5; }
+.icon-ats    { background: #fce7f3; }
+.icon-indigo { background: #e0e7ff; } */
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+
+@media (max-width: 1024px) {
+  .features-grid {
+    max-width: 800px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .features-section {
+    padding: 10px 10px 60px 10px;
+  }
+  .features-title {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr); 
+    max-width: 700px;
+    gap: 16px;
+  }
+  .feature-card {
+    padding: 20px;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .features-title {
+    font-size: 22px;
+  }
+  .features-grid {
+    grid-template-columns: 1fr; 
+    max-width: 400px;
+    gap: 16px;
+  }
+}

@@ -9,7 +9,9 @@ import EmailVerification from './Components-login/EmailVerification';
 import OtpVerification from './Components-login/OtpVerification';
 import LoginSuccess from './Components-login/LoginSuccess';
 import LandingPage from './LandingPage';
-
+import UserRegister from './components-usermanagement/user-register';
+import Dashboard from "./Dashboard";
+import ProfilePage from "./ProfilePage";
 
 const router = createBrowserRouter(
   [
@@ -18,8 +20,20 @@ const router = createBrowserRouter(
       element: <LandingPage />,
     },
      {
+      path: '/Resume-builder/dashboard',
+      element: <Dashboard />,
+    },
+     {
+      path: "/Resume-builder/profile",
+      element: <ProfilePage />,
+    },
+    {
       path: '/Resume-builder/signup',
       element: <Signup />,
+    },
+    {
+      path: '/Resume-builder/signup/userregister',
+      element: <UserRegister />,
     },
     {
       path: '/Resume-builder/login', 

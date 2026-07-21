@@ -1,0 +1,61 @@
+.trusted-section {
+  width: 100%;
+  /* Greatly reduced top and bottom padding to fit on one screen */
+  padding: 50px 20px 20px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.trusted-heading {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b7280;
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  width: 100%;
+  max-width: 900px;
+  flex-wrap: wrap;
+}
+
+.company-logo {
+  max-height: 24px;
+  width: auto;
+  opacity: 1;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.company-logo:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .trusted-section {
+    padding: 20px 20px 15px;
+  }
+  .logo-container {
+    gap: 30px;
+  }
+  .company-logo {
+    max-height: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-container {
+    gap: 20px;
+  }
+  .company-logo {
+    max-height: 18px;
+  }
+}

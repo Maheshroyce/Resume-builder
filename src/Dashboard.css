@@ -1,0 +1,68 @@
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #f8fafc;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+.dashboard-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; /* Pairs with margin: auto on the child to perfectly center without overflow cut-off */
+  padding: 40px 24px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.dashboard-wrapper {
+  width: 100%;
+  max-width: 1292px;
+  /* margin: auto forces the entire block to be perfectly centered horizontally AND vertically */
+  margin: auto; 
+  display: grid;
+  justify-content: center; /* Locks the grid tracks securely in the center */
+  grid-template-columns: minmax(0, 1.54fr) minmax(0, 1.34fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* ---------- 1024px: Maintain 3 columns ---------- */
+@media (max-width: 1024px) {
+  .dashboard-page {
+    padding: 32px 20px;
+  }
+  .dashboard-wrapper {
+    grid-template-columns: minmax(0, 1.54fr) minmax(0, 1.34fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+/* ---------- 768px and below: LEFT UNTOUCHED AS REQUESTED ---------- */
+@media (max-width: 768px) {
+  .dashboard-page {
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .dashboard-wrapper {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    margin: 0 auto; /* Resets vertical centering on mobile so it scrolls naturally from the top */
+    gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-page {
+    padding: 20px 16px;
+  }
+  .dashboard-wrapper {
+    max-width: 100%;
+    gap: 20px;
+  }
+}
